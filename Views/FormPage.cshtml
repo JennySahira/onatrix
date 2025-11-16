@@ -1,0 +1,18 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.FormPage>
+
+@{
+    Layout = null;
+}
+
+
+<section class="form-page">
+    <h1>@Model.Name</h1>
+
+    
+    <p class="debug">Modelltyp: @Model.GetType().FullName</p>
+
+   
+    <div class="form-blocks">
+        @Html.GetBlockListHtml(Model.FormBlock)
+    </div>
+</section>

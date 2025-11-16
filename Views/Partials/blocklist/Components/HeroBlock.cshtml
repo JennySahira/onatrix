@@ -1,0 +1,25 @@
+﻿@model Umbraco.Cms.Web.Common.PublishedModels.HeroBlock
+
+@{
+    var heading = Model.Value<string>("heroHeading");
+    var subheading = Model.Value<string>("heroSubheading");
+    var buttonText = Model.Value<string>("heroButtonText");
+
+    var buttonLinks = Model.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("heroButtonLink");
+    var link = buttonLinks?.FirstOrDefault();
+
+    var image = Model.Value<IPublishedContent>("heroImage");
+    var imageUrl = image?.Url() ?? "";
+}
+
+<section class="hero-block" style="background-image: url('@imageUrl');">
+    <div class="hero-content">
+        <h1>@heading</h1>
+        <div class="subheading">@Html.Raw(subheading)</div>
+
+        @if (link != null)
+        {
+            <a href="@link.Url" target="@link.Target">@buttonText</a>
+        }
+    </div>
+</section>

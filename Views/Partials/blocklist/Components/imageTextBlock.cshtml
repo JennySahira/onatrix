@@ -1,0 +1,37 @@
+﻿@model Umbraco.Cms.Web.Common.PublishedModels.ImageTextBlock
+
+@{
+    var title = Model.Value<string>("title");
+    var intro = Model.Value<string>("intro");
+    var quote = Model.Value<string>("quote");
+    var signature = Model.Value<IPublishedContent>("image");
+    var signatureText = Model.Value<string>("signatureText");
+    var sideImage = Model.Value<IPublishedContent>("sideImage");
+    
+}
+
+<section class="image-text-block">
+    <div class="container">
+        <div class="text-content">
+            <h2>@title</h2>
+            <div class="intro">@Html.Raw(intro)</div>
+            <blockquote>@quote</blockquote>
+
+            @if (signature != null)
+            {
+                <img src="@signature.Url()" alt="Signature" class="signature-img" />
+            }
+             @if (!string.IsNullOrWhiteSpace(signatureText))
+            {
+                <p class="signature-text">@signatureText</p>
+            }
+        </div>
+
+        @if (sideImage != null)
+        {
+            <div class="image-content">
+                <img src="@sideImage.Url()" alt="Side image" />
+            </div>
+        }
+    </div>
+</section>

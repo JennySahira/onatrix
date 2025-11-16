@@ -1,0 +1,37 @@
+﻿@model Umbraco.Cms.Web.Common.PublishedModels.FormBlock
+
+@{
+    var title = Model.Value<string>("title");
+    var intro = Model.Value<string>("intro");
+    var nameLabel = Model.Value<string>("nameLabel");
+    var emailLabel = Model.Value<string>("emailLabel");
+    var phoneLabel = Model.Value<string>("phoneLabel");
+    var dropdownOptions = Model.Value<string>("dropdownOptions");
+    var submitLabel = Model.Value<string>("submitLabel");
+}
+
+<section class="form-block">
+    <div class="form-wrapper">
+        <h3>@title</h3>
+        <p>@intro</p>
+
+        <form method="post" class="callback-form">
+            <input type="text" name="name" placeholder="@nameLabel" />
+            <input type="email" name="email" placeholder="@emailLabel" />
+            <input type="tel" name="phone" placeholder="@phoneLabel" />
+
+            <select name="service">
+                @{
+                    var options = dropdownOptions?.Split('\n') ?? Array.Empty<string>();
+                }
+                @foreach (var option in options)
+                {
+                    <option value="@option.Trim()">@option.Trim()</option>
+                }
+            </select>
+
+            <button type="submit">@submitLabel</button>
+        </form>
+    </div>
+</section>
+

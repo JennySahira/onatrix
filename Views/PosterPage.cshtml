@@ -1,0 +1,22 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.PosterPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+
+@{
+    Layout = "Master.cshtml";
+    var blocks = Model.Value<BlockListModel>("posterBlock"); // alias för blocklist
+}
+
+<section class="poster-section">
+    @if (blocks != null)
+    {
+        foreach (var block in blocks)
+        {
+            @await Html.PartialAsync("BlockList/Components/" + block.Content.ContentType.Alias + ".cshtml", block)
+        }
+    }
+    else
+    {
+        <p>Inga block hittades.</p>
+    }
+</section>

@@ -1,0 +1,69 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.Home>
+@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.PublishedContent
+@using Umbraco.Cms.Web.Common.PublishedModels
+
+@{
+    Layout = "layout.cshtml";
+}
+
+<div class="home">
+    <h1>@Model.Value("title")</h1>
+
+    <div class="introduction">
+        @Model.Value("introduction")
+    </div>
+
+    @{
+        var backgroundImage = Model.Value<IPublishedContent>("background");
+        var backgroundUrl = backgroundImage?.Url();
+    }
+
+    @if (!string.IsNullOrEmpty(backgroundUrl))
+    {
+        <div class="background">
+            <img src="@backgroundUrl" alt="Background" />
+        </div>
+    }
+
+    <div class="blocks">
+        @{
+            var blocks = Model.Value<BlockListModel>("pageSections");
+        }
+
+        @if (blocks != null)
+        {
+            foreach (var block in blocks)
+            {
+                if (block?.Content == null) { continue; }
+
+                switch (block.Content.ContentType.Alias)
+                {
+                    case "heroBlock":
+                        var heroBlock = block.Content as HeroBlock;
+                        if (heroBlock != null)
+                        {
+                            @await Html.PartialAsync("blockList/Components/HeroBlock", heroBlock)
+                        }
+                        break;
+
+                    case "formBlock":
+                        var formBlock = block.Content as FormBlock;
+                        if (formBlock != null)
+                        {
+                            @await Html.PartialAsync("blockList/Components/FormBlock", formBlock)
+                        }
+                        break;
+
+                    case "imageTextBlock":
+                        var imageTextBlock = block.Content as ImageTextBlock;
+                        if (imageTextBlock != null)
+                        {
+                            @await Html.PartialAsync("blockList/Components/ImageTextBlock", imageTextBlock)
+                        }
+                        break;
+                }
+            }
+        }
+    </div>
+</div>
