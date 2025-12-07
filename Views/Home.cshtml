@@ -27,6 +27,7 @@
     }
 
     <div class="blocks">
+
         @{
             var blocks = Model.Value<BlockListModel>("pageSections");
         }
@@ -65,5 +66,109 @@
                 }
             }
         }
+
+        <!-- Services Section -->
+        @{
+            var servicesTagline = Model.Value<string>("servicesTagline");
+            var servicesTitle = Model.Value<string>("servicesTitle");
+            var serviceItems = Model.Value<BlockListModel>("servicesItems");
+        }
+
+        @if (!string.IsNullOrEmpty(servicesTitle) || (serviceItems != null && serviceItems.Any()))
+        {
+            <section class="services-section">
+
+                @* Tagline *@
+                @if (!string.IsNullOrEmpty(servicesTagline))
+                {
+                    <span class="services-tagline">@servicesTagline</span>
+                }
+
+                @* Title *@
+                @if (!string.IsNullOrEmpty(servicesTitle))
+                {
+                    <h2 class="services-title">@servicesTitle</h2>
+                }
+
+                @* Service Items *@
+                <div class="services-grid">
+                    @foreach (var item in serviceItems)
+                    {
+                        if (item?.Content == null) { continue; }
+
+                        @await Html.PartialAsync("blockList/Components/ServiceItem", item.Content)
+                    }
+                </div>
+
+            </section>
+        }
+
+        <!-- Story Section -->
+        @{
+            var storySection = Model.Value<BlockListModel>("storySection");
+        }
+
+        @if (storySection != null && storySection.Any())
+        {
+            foreach (var block in storySection)
+            {
+                if (block?.Content == null) continue;
+
+                switch (block.Content.ContentType.Alias)
+                {
+                    case "storyBlock":
+                        @await Html.PartialAsync("blockList/Components/StoryBlock", block.Content)
+                        break;
+                }
+            }
+        }
+
+        <!-- Success Section -->
+        @{
+            var successSection = Model.Value<BlockListModel>("successSection");
+        }
+
+
+        @if (successSection != null && successSection.Any())
+        {
+            foreach (var block in successSection)
+            {
+                if (block?.Content == null) continue;
+
+                switch (block.Content.ContentType.Alias)
+                {
+                    case "successStoryBlock":
+
+                        @await Html.PartialAsync("blockList/Components/SuccessBlock", block.Content)
+                        break;
+                }
+            }
+        }
+
+        <!-- Logo Section -->
+@{
+    var logoSection = Model.Value<BlockListModel>("logoSection");
+}
+
+@if (logoSection != null && logoSection.Any())
+{
+    <section class="logo-section">
+        <div class="logo-wrapper">
+            @foreach (var block in logoSection)
+            {
+                if (block?.Content == null) continue;
+
+                switch (block.Content.ContentType.Alias)
+                {
+                    case "logoBlock":
+                        @await Html.PartialAsync("blockList/Components/LogoBlock", block.Content)
+                        break;
+                }
+            }
+        </div>
+    </section>
+}
+
+
     </div>
-</div>
+</div> 

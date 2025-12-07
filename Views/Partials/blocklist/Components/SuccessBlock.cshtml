@@ -1,0 +1,49 @@
+﻿@using Umbraco.Cms.Core.Models
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.SuccessStoryBlock>
+
+@{
+    var title = Model.Value<string>("successTitle");
+    var tagline = Model.Value<string>("successTagline");
+
+    var number1 = Model.Value<string>("successNumber1");
+    var number1Text = Model.Value<string>("successText1");
+
+    var number2 = Model.Value<string>("successNumber2");
+    var number2Text = Model.Value<string>("successText2");
+
+    var number3 = Model.Value<string>("successNumber3");
+    var number3Text = Model.Value<string>("successText3");
+
+    var image = Model.Value<IPublishedContent>("successImage");
+}
+
+<section class="success-section">
+<div class="container">
+    @if (!string.IsNullOrWhiteSpace(tagline))
+    {
+        <span class="success-tagline">@tagline</span>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(title))
+    {
+        <h2 class="success-title">@title</h2>
+    }
+
+    <div class="success-numbers">
+        <div class="success-box"><h3>@number1</h3><p>@number1Text</p></div>
+        <div class="success-box"><h3>@number2</h3><p>@number2Text</p></div>
+        <div class="success-box"><h3>@number3</h3><p>@number3Text</p></div>
+    </div>
+</div>
+</section>
+
+@if (image != null)
+{
+    <div class="container">
+    <div class="success-image-wrapper">
+        <div class="success-image">
+            <img src="@image.Url()" alt="Success image" />
+        </div>
+    </div>
+</div>
+}

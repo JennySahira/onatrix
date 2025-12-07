@@ -1,0 +1,50 @@
+﻿@using Umbraco.Cms.Core.Models
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.StoryBlock>
+
+@{
+    var title = Model.Value<string>("storyTitle");
+    var tagline = Model.Value<string>("storyTagline");
+    var text = Model.Value<string>("storyText");
+    var image = Model.Value<IPublishedContent>("storyImage");
+    var button = Model.Value<Link>("storyButton");
+}
+
+<section class="story-section">
+<div class="container">
+    <div class="story-content">
+
+        @* TITLE FIRST *@
+        @if (!string.IsNullOrWhiteSpace(title))
+        {
+            <h2 class="story-title">@title</h2>
+        }
+
+        @* TAGLINE BELOW TITLE *@
+        @if (!string.IsNullOrWhiteSpace(tagline))
+        {
+            <p class="story-tagline">@tagline</p>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(text))
+        {
+            <p class="story-text">@text</p>
+        }
+
+        @if (button != null)
+        {
+            <a href="@button.Url" 
+               class="story-btn" 
+               target="@button.Target">
+                @button.Name
+            </a>
+        }
+    </div>
+
+    @if (image != null)
+    {
+        <div class="story-image">
+            <img src="@image.Url()" alt="@title" />
+        </div>
+    }
+    <div class="container">
+</section>

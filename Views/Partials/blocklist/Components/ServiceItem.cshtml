@@ -1,0 +1,19 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.ServiceItem>
+
+<div class="container">
+<div class="service-item">
+    <div class="service-item-image">
+        @{
+            var image = Model.Value<IPublishedContent>("serviceImage");
+        }
+        @if (image != null)
+        {
+            <img src="@image.Url()" alt="@Model.Value("serviceTitle")" />
+        }
+    </div>
+
+    <h3>@Model.Value("serviceTitle")</h3>
+
+    <p>@Model.Value("serviceDescription")</p>
+</div>
+</div>

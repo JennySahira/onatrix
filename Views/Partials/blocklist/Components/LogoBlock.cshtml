@@ -1,0 +1,15 @@
+﻿@using Umbraco.Cms.Core.Models
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.LogoBlock>
+
+@{
+    var image = Model.Value<IPublishedContent>("logoImage");
+}
+
+<div class="container">
+<div class="logo-item">
+    @if (image != null)
+    {
+        <img src="@image.Url()" />
+    }
+</div>
+</div>

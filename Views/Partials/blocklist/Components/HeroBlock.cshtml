@@ -12,7 +12,9 @@
     var imageUrl = image?.Url() ?? "";
 }
 
+
 <section class="hero-block" style="background-image: url('@imageUrl');">
+    <div class="container">
     <div class="hero-content">
         <h1>@heading</h1>
         <div class="subheading">@Html.Raw(subheading)</div>
@@ -22,4 +24,6 @@
             <a href="@link.Url" target="@link.Target">@buttonText</a>
         }
     </div>
+    </div>
 </section>
+

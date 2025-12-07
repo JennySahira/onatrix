@@ -1,0 +1,36 @@
+﻿@inherits UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.ServicesPage>
+@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models
+
+@{
+    Layout = "layout.cshtml";
+
+    var title = Model.Value<string>("serviceTitle");
+    var introTitle = Model.Value<string>("serviceIntroTitle");
+    var homeBreadcrumb = Model.Value<string>("homeBreadcrumb");
+    var introSubtitle = Model.Value<string>("serviceIntroSubtitle");
+    var background = Model.Value<IPublishedContent>("serviceBackground");
+    var serviceItems = Model.Value<BlockListModel>("serviceBlockItem");
+}
+
+<section class="service-hero" style="background-image:url('@background?.Url()')">
+    <div class="container">
+        <span class="service-top">@title</span>
+    </div>
+</section>
+
+<section class="service-intro">
+    <div class="container">
+        <h2>@introTitle</h2>
+        <p>@homeBreadcrumb</p>
+        <p>@introSubtitle</p>
+    </div>
+</section>
+
+<section class="services-grid-wrapper">
+    @if (serviceItems != null)
+        {
+            foreach (var item in serviceItems)
+            {
+                var block = (ServiceItem)item.Content;
+</section>
